@@ -14,8 +14,8 @@ const TopStoryRow = ({ story, rank }) => (
     <div className="top-story-row__content">
       <h3 className="top-story-row__title">{story.title}</h3>
       <p className="top-story-row__author">{story.author}</p>
-      <p className="top-story-row__description">{story.description}</p>
     </div>
+    <p className="top-story-row__description">{story.description}</p>
     <ul
       className="top-story-row__stats"
       aria-label={`${story.title} statistics`}
@@ -39,7 +39,7 @@ const TopStoryRow = ({ story, rank }) => (
         <span className="visually-hidden">Views</span>
         <span>{formatCount(story.views)}</span>
       </li>
-      <li className="top-story-row__stat">
+      <li className="top-story-row__stat top-story-row__stat--likes">
         <img
           className="top-story-row__stat-icon top-story-row__stat-icon--like"
           src={likeIcon}

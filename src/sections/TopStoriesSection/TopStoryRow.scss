@@ -1,9 +1,9 @@
 .top-story-row {
   display: grid;
-  grid-template-columns: fluid(30, 6) fluid(68, 18) minmax(0, 1fr) auto fluid(
-      50,
-      12
-    );
+  // Ранг, обложка, название с автором, описание отдельной колонкой (621 px в макете), статистика, стрелка.
+  grid-template-columns:
+    fluid(30, 6) fluid(68, 18) fluid(250, 80) minmax(0, 1fr)
+    auto fluid(50, 12);
   align-items: center;
   gap: fluid(27, 5);
   min-height: fluid(129, 29);
@@ -52,12 +52,14 @@
     font-weight: 700;
   }
 
+  // Длинное название переносится на вторую строку, а не обрезается многоточием сразу.
   &__title {
+    display: -webkit-box;
     overflow: hidden;
     font-size: fluid(25, 7);
-    line-height: 1.5;
-    text-overflow: ellipsis;
-    white-space: nowrap;
+    line-height: 1.25;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
   }
 
   &__author {
@@ -126,10 +128,9 @@
 
 @include laptop {
   .top-story-row {
-    grid-template-columns: fluid(25, 6) fluid(64, 18) minmax(0, 1fr) auto fluid(
-        44,
-        12
-      );
+    grid-template-columns:
+      fluid(25, 6) fluid(64, 18) fluid(220, 80) minmax(0, 1fr)
+      auto fluid(44, 12);
     gap: fluid(25, 5);
     min-height: fluid(106, 29);
 
@@ -140,22 +141,23 @@
     &__cover {
       height: fluid(74, 21);
     }
+
+    // В макете планшета у строки только рейтинг и просмотры.
+    &__stat--likes {
+      display: none;
+    }
   }
 }
 
 @include mobile {
   .top-story-row {
-    grid-template-columns: fluid(6, 6) fluid(18, 18) minmax(0, 1fr) auto fluid(
-        12,
-        12
-      );
+    // В мобильном макете описание остаётся отдельной колонкой, только мельче.
+    grid-template-columns:
+      fluid(6, 6) fluid(18, 18) fluid(60, 60) minmax(0, 1fr)
+      auto fluid(12, 12);
     gap: fluid(5, 5);
     padding-block: 4px;
     min-height: 29px;
-
-    &__description {
-      display: none;
-    }
 
     &__stats {
       gap: fluid(2, 2);
